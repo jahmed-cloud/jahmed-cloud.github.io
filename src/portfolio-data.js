@@ -36,6 +36,8 @@ export const PROFILE = {
 // ==========================================
 // 3. CONTENT
 // ==========================================
+// What the site is called (instead of "portfolio"). Shown in the nav, page title and footer.
+export const SITE_NAME = "Trust Boundary";
 export const AVAILABILITY = "Available for new opportunities"; // set to "" to hide the badge
 export const HEADLINE = "I secure identities and cloud estates for global enterprises, and build open-source tools that make Entra ID, Azure and Microsoft 365 safer to run.";
 export const CURRENT_ROLE = { title: "Technology Manager - Cloud Security & Identity", company: "Ernst & Young (EY)", location: "Bengaluru, India" };
@@ -136,12 +138,12 @@ export const FEATURED_PROJECTS = [
     github: "https://github.com/jahmed-cloud/AZPaC", demo: ""
   },
   {
-    title: "Guardian365", tagline: "Microsoft 365 security monitoring", status: "In development", tone: "blue", icon: Activity,
+    title: "TenantWarden", tagline: "Microsoft 365 security monitoring", status: "In development", tone: "blue", icon: Activity,
     summary: "Self-hosted, multi-tenant security monitoring for Microsoft 365. Pulls signals from Microsoft Graph, Entra ID Protection, Intune, Defender XDR and Purview, plus endpoint agents, into one real-time dashboard.",
     metrics: ["Graph collection every 15 min", "60s alert rules", "Windows · Linux · macOS agents"],
     highlights: ["Risky users, sign-ins, Secure Score, Conditional Access and Defender incidents per tenant", "Alert engine with acknowledge/resolve workflow and z-score anomaly detection", "Go endpoint agent over mTLS: event logs, services, BitLocker, pending updates", "Alerts to Teams, Slack, Email, Webhook and PagerDuty"],
     tech: ["ASP.NET Core 9", "React + TS", "Node.js", "Go", "PostgreSQL", "ClickHouse", "Redis"],
-    github: "", demo: ""
+    github: "https://github.com/jahmed-cloud/TenantWarden", demo: ""
   },
   {
     title: "Entra MFA & TAP Portal", tagline: "Approval-driven MFA reset & Temporary Access Pass", status: "In development", tone: "cyan", icon: KeyRound,
@@ -152,12 +154,12 @@ export const FEATURED_PROJECTS = [
     github: "", demo: ""
   },
   {
-    title: "Privileged Access Workstations as Code", tagline: "PAW baselines for Entra ID & Intune", status: "Client work", tone: "red", icon: Lock,
-    summary: "Hardened Privileged Access Workstations - physical or Azure Virtual Desktop - so admin roles can only be used from locked-down devices, delivered as version-controlled code.",
-    metrics: ["Scenario presets", "Dry-run & idempotent", "Drift detection"],
-    highlights: ["Device isolation, Conditional Access, compliance, AppLocker & WDAC, Autopilot and scope tags", "Presets for AVD, physical, cloud-only, pilot and compromise recovery", "Eligible-only PIM roles and break-glass alerting"],
-    tech: ["PowerShell", "Microsoft Graph", "Intune", "Terraform", "AVD"],
-    github: "", demo: "", note: "Client work - source not public"
+    title: "Privileged Access Workstations", tagline: "PAW architecture & delivery", status: "Architect", tone: "red", icon: Lock,
+    summary: "I architect Privileged Access Workstation programmes and have helped many organisations design and build them, physical and Azure Virtual Desktop, so admin roles can only be used from hardened, locked-down devices.",
+    metrics: ["PAW architecture & design", "Physical & AVD-based PAWs", "Baselines delivered as code"],
+    highlights: ["Device isolation, Conditional Access, compliance, AppLocker & WDAC, Autopilot and scope tags", "Scenario designs for AVD, physical, cloud-only, pilot and compromise recovery", "Eligible-only PIM roles and break-glass alerting", "Rollouts delivered as version-controlled code, with dry runs and drift detection"],
+    tech: ["Intune", "Entra ID", "Conditional Access", "PowerShell", "Terraform", "AVD"],
+    github: "", demo: "", cta: { href: "#contact", text: "Talk to me about PAW" }
   }
 ];
 
@@ -165,21 +167,21 @@ export const FEATURED_PROJECTS = [
 export const POSITIONING = "I make sure the right people, and only the right people, can reach your cloud.";
 
 // What I'm building right now (shown in the hero grid)
-export const NOW_BUILDING = { title: "Guardian365", note: "Self-hosted security monitoring for Microsoft 365" };
+export const NOW_BUILDING = { title: "TenantWarden", note: "Self-hosted security monitoring for Microsoft 365" };
 
 // The problem each flagship project solves, shown before what it does
 export const PROJECT_PROBLEMS = {
   "EntraGuard": "Entra ID tenants drift: stale guests, weak Conditional Access, standing admin roles. Finding them by hand takes days.",
   "Azure Resource Guardian": "Azure estates collect idle resources, unowned costs and Azure Policy blind spots that nobody is looking at.",
   "AZPaC": "Azure Policy managed in the portal has no review, no history, and exemptions that quietly last for years.",
-  "Guardian365": "Microsoft 365 security signals are spread across half a dozen admin portals, so incidents are spotted late.",
+  "TenantWarden": "Microsoft 365 security signals are spread across half a dozen admin portals, so incidents are spotted late.",
   "Entra MFA & TAP Portal": "Helpdesk MFA resets are a favourite target for social engineering, and are often done with too much access.",
-  "Privileged Access Workstations as Code": "Admins doing privileged work from the same laptop they use for email and browsing."
+  "Privileged Access Workstations": "Admins doing privileged work from the same laptop they use for email and browsing."
 };
 
 // How I work - each principle points to where it shows up in my work
 export const PRINCIPLES = [
-  { title: "Least privilege, by default", text: "Standing admin access is a liability. Roles are eligible, not active; elevation is just-in-time; privileged work happens on hardened devices.", seenIn: ["PIM / JIT at EY", "PAW as code"] },
+  { title: "Least privilege, by default", text: "Standing admin access is a liability. Roles are eligible, not active; elevation is just-in-time; privileged work happens on hardened devices.", seenIn: ["PIM / JIT at EY", "PAW programmes"] },
   { title: "Policy is code, and code gets reviewed", text: "Conditional Access, RBAC and Azure Policy change through pull requests, with history, review and rollback.", seenIn: ["AZPaC", "Terraform RBAC"] },
   { title: "Audit before you enforce", text: "Measure first. The list of things that fail is the list of work to do before switching enforcement on.", seenIn: ["AZPaC", "EntraGuard"] },
   { title: "Exceptions expire", text: "Every exemption has an owner and an end date, so a temporary exception can't quietly become permanent.", seenIn: ["AZPaC", "EntraGuard"] }

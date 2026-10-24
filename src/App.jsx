@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Github, Linkedin, Mail, BookOpen, FileText, ArrowUpRight, ArrowRight, ChevronDown, Sun, Moon, MapPin, Bike, Camera, Check, Award } from 'lucide-react';
 import {
-  PROFILE, AVAILABILITY, HEADLINE, POSITIONING, NOW_BUILDING, TOP_CERTS, MY_STATS, SKILL_GROUPS, MY_CERTIFICATIONS, MY_AWARD,
+  SITE_NAME, PROFILE, AVAILABILITY, HEADLINE, POSITIONING, NOW_BUILDING, TOP_CERTS, MY_STATS, SKILL_GROUPS, MY_CERTIFICATIONS, MY_AWARD,
   MY_EXPERIENCE, TONES, FEATURED_PROJECTS, PROJECT_PROBLEMS, PRINCIPLES, MORE_PROJECTS
 } from './portfolio-data';
 
@@ -248,6 +248,7 @@ export default function App() {
       <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 md:top-4">
         <nav aria-label="Main" className="flex items-center gap-0.5 rounded-full border border-line bg-surface/80 p-1 shadow-lg shadow-black/[0.04] backdrop-blur-xl dark:shadow-black/40">
           <a href="#top" aria-label="Back to top" className="grid h-8 w-8 place-items-center rounded-full bg-fg text-[11px] font-bold text-bg">{initials}</a>
+          <span className="hidden whitespace-nowrap pl-1.5 pr-2 text-sm font-semibold tracking-tight md:inline">{SITE_NAME}</span>
           {NAV_LINKS.map(({ id, label: text }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}
               className={`rounded-full px-2.5 py-1.5 text-xs font-medium transition-colors sm:px-3.5 sm:text-sm ${active === id ? "bg-fg/[0.07] text-fg" : "text-muted hover:text-fg"}`}>
@@ -365,7 +366,8 @@ export default function App() {
                     <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                       {p.github && <a {...linkProps(p.github)} className="inline-flex items-center gap-1.5 font-medium text-fg hover:text-accent"><Github size={15} /> Source</a>}
                       {p.demo && <a {...linkProps(p.demo)} className="inline-flex items-center gap-1 font-medium text-fg hover:text-accent">{p.demo.includes("hub.docker.com") ? "Docker Hub" : "Live demo"} <ArrowUpRight size={14} /></a>}
-                      {!p.github && !p.demo && <span className="text-subtle">{p.note || "Public release coming soon"}</span>}
+                      {p.cta && <a href={p.cta.href} className="group inline-flex items-center gap-1.5 font-medium text-fg hover:text-accent">{p.cta.text} <ArrowRight size={14} className="transition-transform motion-safe:group-hover:translate-x-0.5" /></a>}
+                      {!p.github && !p.demo && !p.cta && <span className="text-subtle">{p.note || "Public release coming soon"}</span>}
                     </p>
                   </div>
                   <div className="lg:col-span-5">
@@ -513,7 +515,7 @@ export default function App() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between md:px-6">
-          <p>© {new Date().getFullYear()} {PROFILE.name}</p>
+          <p><span className="font-medium text-fg">{SITE_NAME}</span> · © {new Date().getFullYear()} {PROFILE.name}</p>
           <a href="#top" className="hover:text-fg">Back to top ↑</a>
         </div>
       </footer>
