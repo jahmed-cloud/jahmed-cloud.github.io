@@ -7,3 +7,6 @@ import App from './App.jsx'
 export function render() {
   return renderToString(<App />)
 }
+
+// The same content, used to write dist/llms-full.txt so it never drifts from the page
+export * as data from './portfolio-data.js'

@@ -40,29 +40,99 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Junaid Ahmed",
-      "alternateName": ["jahmed", "jahmed-cloud"],
-      "url": "https://jahmed.cloud/",
-      "image": "https://jahmed.cloud/og-image.png",
-      "jobTitle": "Cloud Security & Identity Architect",
-      "worksFor": { "@type": "Organization", "name": "Ernst & Young (EY)" },
-      "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
-      "sameAs": [
-        "https://linkedin.com/in/iamjahmed",
-        "https://github.com/jahmed-cloud",
-        "https://learncloud.guru",
-        "https://hub.docker.com/u/jahmed22"
-      ],
-      "knowsAbout": ["Microsoft Entra ID", "Zero Trust", "Privileged Access Workstations", "Identity Governance", "Privileged Identity Management", "Conditional Access", "Azure Policy", "Azure Virtual Desktop", "Terraform", "Cloud Governance", "FinOps"],
-      "hasCredential": [
-        { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Cybersecurity Architect Expert (SC-100)" },
-        { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)" },
-        { "@type": "EducationalOccupationalCredential", "name": "CISM - Certified Information Security Manager" },
-        { "@type": "EducationalOccupationalCredential", "name": "Microsoft Certified Trainer (MCT)" }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://jahmed.cloud/#website",
+          "url": "https://jahmed.cloud/",
+          "name": "Trust Boundary",
+          "alternateName": [
+            "jahmed.cloud",
+            "Junaid Ahmed"
+          ],
+          "inLanguage": "en",
+          "publisher": {
+            "@id": "https://jahmed.cloud/#person"
+          }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://jahmed.cloud/#profile",
+          "url": "https://jahmed.cloud/",
+          "name": "Junaid Ahmed - Cloud Security & Identity Architect",
+          "isPartOf": {
+            "@id": "https://jahmed.cloud/#website"
+          },
+          "mainEntity": {
+            "@id": "https://jahmed.cloud/#person"
+          },
+          "dateModified": "2026-10-25"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://jahmed.cloud/#person",
+          "name": "Junaid Ahmed",
+          "alternateName": [
+            "jahmed",
+            "jahmed-cloud"
+          ],
+          "url": "https://jahmed.cloud/",
+          "image": "https://jahmed.cloud/og-image.png",
+          "jobTitle": "Cloud Security & Identity Architect",
+          "description": "Cloud Security & Identity Architect with 10+ years in Entra ID, Zero Trust, Privileged Access Workstations (PAW) and Azure governance. Builder of TenantWarden, EntraGuard, Azure Resource Guardian and AZPaC.",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Ernst & Young (EY)"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bengaluru",
+            "addressCountry": "IN"
+          },
+          "sameAs": [
+            "https://linkedin.com/in/iamjahmed",
+            "https://github.com/jahmed-cloud",
+            "https://learncloud.guru",
+            "https://hub.docker.com/u/jahmed22"
+          ],
+          "knowsAbout": [
+            "Microsoft Entra ID",
+            "Zero Trust",
+            "Privileged Access Workstations",
+            "Identity Governance",
+            "Privileged Identity Management",
+            "Conditional Access",
+            "Azure Policy",
+            "Azure Virtual Desktop",
+            "Terraform",
+            "Cloud Governance",
+            "FinOps"
+          ],
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Microsoft Certified: Cybersecurity Architect Expert (SC-100)"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "CISM - Certified Information Security Manager"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Microsoft Certified Trainer (MCT)"
+            }
+          ]
+        }
       ]
     }
     </script>
+    <link rel="alternate" type="text/plain" title="Site summary for AI assistants (llms.txt)" href="https://jahmed.cloud/llms.txt" />
+    <link rel="alternate" type="text/plain" title="Full site content for AI assistants (llms-full.txt)" href="https://jahmed.cloud/llms-full.txt" />
+    <link rel="sitemap" type="application/xml" href="https://jahmed.cloud/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">

@@ -4,6 +4,7 @@
 
 ## Profile
 
+- [Full site content](https://jahmed.cloud/llms-full.txt): every project, principle, role and credential in plain text
 - [Trust Boundary](https://jahmed.cloud/): personal site with experience, certifications and projects
 - [LinkedIn](https://linkedin.com/in/iamjahmed)
 - [GitHub](https://github.com/jahmed-cloud)
