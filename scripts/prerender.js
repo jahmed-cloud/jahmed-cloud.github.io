@@ -17,7 +17,13 @@ const placeholder = '<div id="root"></div>'
 if (!template.includes(placeholder)) {
   throw new Error(`prerender: ${placeholder} not found in dist/index.html`)
 }
-writeFileSync(indexPath, template.replace(placeholder, `<div id="root">${appHtml}</div>`))
+// Questions and answers as FAQPage structured data, generated from the same content as the page
+const faqLd = data.FAQ ? `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'FAQPage', '@id': 'https://jahmed.cloud/#faq',
+  mainEntity: data.FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+}).split('<').join(String.fromCharCode(92) + 'u003c')}</script>
+  </head>` : '</head>'
+writeFileSync(indexPath, template.replace(placeholder, `<div id="root">${appHtml}</div>`).replace('</head>', faqLd))
 
 const llmsFull = buildLlmsFull(data)
 writeFileSync(resolve(root, 'dist/llms-full.txt'), llmsFull)
@@ -61,6 +67,15 @@ function buildLlmsFull(d) {
     add('', `Stack: ${p.tech.join(', ')}`, '')
   }
 
+  if (d.SELECTED_WORK) {
+    add('## Selected work', '')
+    for (const w of d.SELECTED_WORK) {
+      add(`### ${w.title} - ${w.summary}`, '', `${w.role} · ${w.at} · ${w.period}`, '')
+      for (const p of w.points) add(`- ${p}`)
+      add('', `Stack: ${w.stack.join(', ')}`, '')
+    }
+  }
+
   add('## More tools', '')
   for (const p of MORE_PROJECTS) add(`- ${p.title}${p.link ? ` (${p.link})` : ' (coming soon)'}: ${p.description}`)
   add('')
@@ -82,6 +97,17 @@ function buildLlmsFull(d) {
   add('## Certifications', '')
   for (const c of MY_CERTIFICATIONS) add(`- ${c.code}: ${c.name} (${c.issuer})`)
   add(`- ${MY_AWARD}`, '')
+
+  if (d.TOOLKIT) {
+    add('## Toolkit', '')
+    for (const g of d.TOOLKIT) add(`- ${g.label}: ${g.items.join(', ')}`)
+    add('')
+  }
+
+  if (d.FAQ) {
+    add('## Questions and answers', '')
+    for (const f of d.FAQ) add(`### ${f.q}`, '', f.a, '')
+  }
 
   add('## Skills', '')
   for (const g of SKILL_GROUPS) add(`- ${g.title}: ${g.skills.join(', ')}`)

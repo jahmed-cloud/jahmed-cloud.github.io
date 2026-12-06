@@ -218,3 +218,78 @@ export const MORE_PROJECTS = [
 ];
 
 
+
+// ==========================================
+// 4. STORY-STYLE CONTENT (hero, selected work, toolkit, questions)
+// ==========================================
+// The big hero sentence. Words in { em } are set in italic serif.
+export const HERO_STATEMENT = ["I help organizations adopt the cloud ", { em: "securely" }, ", govern it at ", { em: "scale" }, " and keep costs under ", { em: "control" }, "."];
+
+export const HERO_INTRO = "Security architect with 10+ years in cloud and identity. At Bühler Group I'm part of the Cloud Center of Excellence, designing Azure landing zones and the Azure Policy as Code framework, securing the global Entra ID tenant and working across AWS and GCP. I turn business priorities and risk into practical architecture, clear guardrails and controls teams can operate.";
+
+export const NOW_LINES = [
+  { label: "Now", text: "Security Architect, Cloud Center of Excellence · Bühler Group" },
+  { label: "Also", text: "Open-source tools for Entra ID and Azure governance" },
+  { label: "Before", text: "Enterprise Architect · EY" }
+];
+
+const job = (company) => MY_EXPERIENCE.find(j => j.company === company) || { highlights: [] };
+const paw = FEATURED_PROJECTS.find(p => p.title === "Privileged Access Workstations");
+
+// Expandable rows in "Selected work", newest first
+export const SELECTED_WORK = [
+  {
+    title: "Three clouds, one rulebook", summary: "Landing zones, policy as code and the global tenant at Bühler Group", period: "2026 – now",
+    role: "Security Architect", at: "Bühler Group · Cloud Center of Excellence",
+    stack: ["Azure", "AWS", "GCP", "Azure Policy", "Terraform", "Entra ID"],
+    points: job("Bühler Group").highlights
+  },
+  {
+    title: "Zero Trust & privileged access", summary: "Passwordless sign-in and just-in-time admin at EY", period: "2025 – 2026",
+    role: "Enterprise Architect, previously Technology Manager", at: "Ernst & Young (EY)",
+    stack: ["Entra ID", "Conditional Access", "FIDO2", "Windows Hello", "PIM", "Terraform"],
+    points: job("Ernst & Young (EY)").highlights
+  },
+  {
+    title: "Privileged Access Workstations", summary: "PAW programmes, physical and Azure Virtual Desktop", period: "Architect",
+    role: "PAW architect", at: "Many organisations",
+    stack: paw ? paw.tech : [],
+    points: paw ? [paw.summary, ...paw.highlights] : []
+  },
+  {
+    title: "Enterprise identity at scale", summary: "Passwordless and Conditional Access for 50+ enterprises", period: "2023 – 2025",
+    role: "Senior Consultant, Identity & Security", at: "Concentrix (Microsoft Partner)",
+    stack: ["Entra ID", "Conditional Access", "Passwordless", "Azure", "WAF / CAF"],
+    points: job("Concentrix (Microsoft Partner)").highlights
+  },
+  {
+    title: "Microsoft Amplify Programme", summary: "Observability and network security for Azure estates", period: "2021 – 2023",
+    role: "Lead Consultant, Cloud & Identity", at: "Allyis (Microsoft Partner)",
+    stack: ["KQL", "Azure Workbooks", "Azure Firewall", "Hub-spoke networking"],
+    points: ["Led a global team of 10+ engineers", ...job("Allyis (Microsoft Partner)").highlights]
+  },
+  {
+    title: "Microsoft Worldwide Learning", summary: "Azure solutions for enterprise customers", period: "2017 – 2021",
+    role: "Senior Azure Engineer", at: "Convergys (Microsoft Partner)",
+    stack: ["Azure", "Power Automate", "Power BI"],
+    points: job("Convergys (Microsoft Partner)").highlights
+  }
+];
+
+export const TOOLKIT = [
+  { label: "Identity", items: ["Entra ID", "Conditional Access", "PIM / JIT", "FIDO2 & Windows Hello", "Identity governance"] },
+  { label: "Cloud", items: ["Azure", "AWS", "GCP", "Landing zones", "Azure Virtual Desktop"] },
+  { label: "Governance", items: ["Azure Policy", "Policy as code", "CAF / WAF", "FinOps", "AI governance"] },
+  { label: "Automation", items: ["Terraform", "PowerShell", "Python", "Azure DevOps", "Docker"] },
+  { label: "Operations", items: ["KQL", "Azure Monitor", "Azure Workbooks", "Microsoft Graph", "Intune"] }
+];
+
+// Questions and answers. Also published as FAQPage structured data and in llms-full.txt.
+export const FAQ = [
+  { q: "Who is Junaid Ahmed?", a: "Junaid Ahmed is a Security Architect in the Cloud Center of Excellence at Bühler Group, based in Bengaluru, India. Junaid has 10+ years in cloud and identity security, with earlier roles at EY, Concentrix, Allyis and Convergys, and holds SC-100, AZ-305, CISM and Microsoft Certified Trainer (MCT)." },
+  { q: "What does a Cloud Center of Excellence do?", a: "A Cloud Center of Excellence (CCoE) is the team that sets how a company uses the cloud: standards, guardrails, shared platforms such as landing zones, identity and access, cost governance, and support for teams moving workloads to the cloud. In the Bühler Group CCoE, Junaid covers security architecture across Azure, AWS and GCP." },
+  { q: "Which clouds and tools does Junaid work with?", a: "Mainly Microsoft Azure and Entra ID, plus AWS and GCP. Day to day that means Azure Policy, landing zones, Conditional Access, PIM, Intune, Terraform, PowerShell, Python, KQL and Azure DevOps." },
+  { q: "What has Junaid built?", a: "Open-source tools for identity and cloud governance: EntraGuard (Entra ID posture management with 115 checks), Azure Resource Guardian (76 scanners for waste, policy gaps and drift) and AZPaC (Azure Policy as Code in Terraform). TenantWarden and an Entra MFA & TAP portal are in development." },
+  { q: "Does Junaid design Privileged Access Workstations?", a: "Yes. Junaid architects Privileged Access Workstation programmes and has helped many organisations design and build them, physical and Azure Virtual Desktop, so admin roles can only be used from hardened devices." },
+  { q: "How can I contact Junaid?", a: "Email iam@jahmed.cloud or connect on LinkedIn at linkedin.com/in/iamjahmed." }
+];
