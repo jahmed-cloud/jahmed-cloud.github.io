@@ -1,12 +1,12 @@
-# 🚀 Hybrid Cloud Architect Portfolio
+# Trust Boundary - jahmed.cloud
 
-A blazing-fast, highly optimized React portfolio template designed specifically for Cloud Architects, Security Engineers, and DevOps professionals.
+A React site for a Security Architect with a background in cloud security, identity and governance. It presents architecture thinking, career history and project evidence alongside an AI governance approach and review resources.
 
 > 🌐 **Live Demo:** Check out the template in action at [jahmed.cloud](https://jahmed.cloud)
 
 This project utilizes a **Smart Hybrid Architecture**:
 1. **Static Mode:** It can be hosted statically on GitHub Pages, reading your hardcoded career data.
-2. **Container Mode:** It includes a zero-configuration Docker setup. When spun up via Docker Compose, it automatically detects environment variables and safely overwrites the UI, making it incredibly easy to deploy customized instances without touching the React code.
+2. **Container Mode:** Docker Compose can override the displayed name, tagline and social/contact links through environment variables. Career history, project content and page metadata are edited in the source files.
 
 ---
 
@@ -14,7 +14,7 @@ This project utilizes a **Smart Hybrid Architecture**:
 * **Frontend:** React 18, Vite, Tailwind CSS, Lucide React (for icons). Light and dark mode follow the visitor's system setting, with a toggle in the nav that remembers their choice; theme colours live as CSS variables in `src/index.css`.
 * **Containerization:** Docker, Docker Compose, Nginx (Alpine).
 * **CI/CD:** GitHub Actions (Automated GitHub Pages deployment).
-* **SEO:** `npm run build` pre-renders the page into `dist/index.html` (`src/entry-server.jsx` + `scripts/prerender.js`), so search engines and AI crawlers that don't run JavaScript still see the full content. `public/` also ships `robots.txt`, `sitemap.xml`, `llms.txt` and the social preview image `og-image.png`; update the URLs in those files and in `index.html` if you use your own domain.
+* **SEO:** `npm run build` pre-renders the page into `dist/index.html` (`src/entry-server.jsx` + `scripts/prerender.js`), so search engines and AI crawlers that don't run JavaScript still see the full content. `public/` also ships `robots.txt`, `sitemap.xml`, `llms.txt` and the social preview image referenced in `index.html`. Keep the page description, social metadata and structured profile data aligned with the visible content.
 
 ---
 
@@ -48,7 +48,18 @@ npm install
 
 ### Step 3: Edit the Core Data (`src/portfolio-data.js`)
 
-To add your complex data arrays, open `src/portfolio-data.js` in your code editor. Locate the data arrays at the top of the file and replace them with your own history.
+Edit the profile, positioning, projects, experience, skills and credentials in `src/portfolio-data.js`. The page layout is in `src/App.jsx`, with theme and visual styles in `src/index.css`.
+
+AI governance content lives in `src/security-content.js`; its presentation is in `src/App.jsx`. The downloadable worksheet is `public/ai-governance-review.md`, served at `/ai-governance-review.md`. Describe governance scope and review activities accurately, and keep blank templates distinct from completed assessments. Retain the actual platforms, technologies and delivery status of each project and career example.
+
+When changing the profile or its positioning, update these together:
+
+- `index.html`: page title and description, Open Graph/Twitter text and the JSON-LD Person profile.
+- `public/llms.txt`: profile summary, established experience, project scope and AI governance approach.
+- The social preview image and its references in `index.html`, so the shared image matches the page.
+- `docker-compose.yml`: the default `USER_TAGLINE` and any intended name or contact overrides. Environment variables do not rewrite SEO metadata or career content.
+
+If the domain changes, also update canonical and profile URLs, `public/CNAME`, `public/robots.txt`, `public/sitemap.xml` and `public/.well-known/security.txt`. Update the sitemap modification date when revised content is published.
 
 ### Step 4: Test Your Changes Locally
 
@@ -105,16 +116,14 @@ services:
       # 🛠️ DYNAMIC BRANDING VARIABLES
       # ==========================================
       - USER_NAME=Junaid Ahmed
-      - USER_TAGLINE=Cloud Security & Identity Architect
-      - ABOUT_ME=I design secure, resilient cloud solutions with a focus on Identity and Access Management and Zero Trust architecture.
-      - EXPERTISE=Azure Security, Entra ID, Terraform, Python, DevSecOps
+      - USER_TAGLINE=Security Architect
       
       # --- Social & Contact Links ---
       # Leave a link completely blank to automatically hide its icon!
-      - LINKEDIN_URL=[https://linkedin.com/in/yourprofile](https://linkedin.com/in/yourprofile)
-      - GITHUB_URL=[https://github.com/jahmed-cloud](https://github.com/jahmed-cloud)
+      - LINKEDIN_URL=https://linkedin.com/in/yourprofile
+      - GITHUB_URL=https://github.com/jahmed-cloud
       - EMAIL_ADDRESS=mailto:your.email@example.com
-      - BLOG_URL=[https://jahmed.cloud](https://jahmed.cloud)
+      - BLOG_URL=https://learncloud.guru
 ```
 
 Run the container:

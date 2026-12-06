@@ -1,22 +1,40 @@
 # Trust Boundary - Junaid Ahmed (jahmed) - jahmed.cloud
 
-> Cloud Security & Identity Architect based in Bengaluru, India, with 10+ years in Microsoft Entra ID, Zero Trust, Privileged Access Workstations (PAW), identity governance and Azure governance. Technology Manager - Cloud Security & Identity at Ernst & Young (EY). Certified SC-100, AZ-305, CISM, SC-300, AZ-104 and Microsoft Certified Trainer (MCT).
+> Security Architect in the Bühler Group Cloud Center of Excellence (CCoE) since July 2026, based in Bengaluru, India. Helps organizations adopt the cloud securely, govern it at scale and keep costs under control, turning business priorities and risk into practical architecture, clear guardrails and controls teams can operate. Their work spans enterprise architecture, cloud security, identity, FinOps and AI governance. Previously Enterprise Architect at Ernst & Young (EY), until July 2026.
 
 ## Profile
 
-- [Full site content](https://jahmed.cloud/llms-full.txt): every project, principle, role and credential in plain text
+- [Full site content](https://jahmed.cloud/llms-full.txt): every project, role and credential in plain text
 - [Trust Boundary](https://jahmed.cloud/): personal site with experience, certifications and projects
 - [LinkedIn](https://linkedin.com/in/iamjahmed)
 - [GitHub](https://github.com/jahmed-cloud)
 - [Blog - learncloud.guru](https://learncloud.guru)
 
-## Expertise
+## Established practice and implementation experience
 
-Entra ID and identity governance, Zero Trust architecture, Privileged Access Workstations (physical and Azure Virtual Desktop), PIM/JIT and Conditional Access, passwordless (FIDO2, Windows Hello for Business), Azure Landing Zones and Azure Policy, Azure Virtual Desktop, Terraform and policy as code, PowerShell and Python automation, FinOps and cost governance.
+Cloud security architecture, identity and access governance, Zero Trust, least privilege, privileged access, policy as code, security automation, operational visibility and cost ownership.
+
+The published delivery examples and flagship tools are primarily Microsoft implementations: Entra ID, PIM/JIT, Conditional Access, passwordless authentication (FIDO2 and Windows Hello for Business), Privileged Access Workstations, Azure Landing Zones, Azure Policy, Azure Virtual Desktop, KQL and Azure Workbooks. Engineering tools include Terraform, PowerShell, Python and Docker.
+
+Credentials listed in the portfolio: SC-100, AZ-305, CISM, SC-300, AZ-104 and Microsoft Certified Trainer (MCT).
+
+## AI governance approach
+
+Connects organizational policy with technical controls and accountable decisions throughout the AI lifecycle. Areas of focus include:
+
+- Use-case ownership, intended outcomes, acceptable use and risk assessment.
+- Data access, retention, retrieval permissions and model or vendor boundaries.
+- Tool permissions, approval requirements and human oversight for consequential actions.
+- Evaluation criteria, misuse scenarios, prompt injection and information disclosure testing.
+- Monitoring, change review, incident response and the ability to restrict or withdraw a system.
+- Decision records, evidence, review owners and follow-up actions.
+
+- [AI use-case review worksheet](https://jahmed.cloud/ai-governance-review.md): a blank, vendor-neutral review template for recording ownership, boundaries, permissions, approval points, evaluation evidence and open decisions. A completed review requires use-case-specific evidence; the template is not a completed client assessment or certification.
 
 ## Experience
 
-- Ernst & Young (EY) - Technology Manager, Cloud Security & Identity (May 2025 – present)
+- Bühler Group - Security Architect, Cloud Center of Excellence (CCoE) (Jul 2026 – present): Azure landing zone design, Azure Policy as Code framework design, securing the global Microsoft Entra ID tenant, multi-cloud security across Azure, AWS and GCP, cloud security standards and reference architectures, posture management and CCoE governance
+- Ernst & Young (EY) - Enterprise Architect; previously Technology Manager, Cloud Security & Identity (May 2025 – Jul 2026)
 - Concentrix (Microsoft Partner) - Senior Consultant, Identity & Security (Aug 2023 – May 2025)
 - Allyis (Microsoft Partner) - Lead Consultant, Cloud & Identity (Jun 2021 – Aug 2023)
 - Convergys (Microsoft Partner) - Senior Azure Engineer (Jan 2017 – Jun 2021)

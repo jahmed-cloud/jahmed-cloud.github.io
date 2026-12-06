@@ -2,89 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme (default): neutral zinc, Azure-blue accent, green for "granted" states */
+/* Colours are RGB triples so Tailwind can use them with opacity (see tailwind.config.js). */
 :root {
   --bg: 250 250 250;
-  --surface: 255 255 255;
-  --fg: 9 9 11;
-  --muted: 82 82 91;
-  --subtle: 113 113 122;
-  --line: 228 228 231;
+  --card: 255 255 255;
+  --surface: 241 242 245;
+  --fg: 17 20 27;
+  --muted: 75 82 95;
+  --subtle: 105 112 125;
+  --line: 226 228 233;
   --accent: 37 99 235;
-  --ok: 4 120 87;
+  --ok: 22 150 75;
   color-scheme: light;
 }
-
-/* Dark theme. The class is set by the script in index.html and the toggle. */
 .dark {
-  --bg: 9 9 11;
-  --surface: 24 24 27;
-  --fg: 250 250 250;
-  --muted: 161 161 170;
-  --subtle: 140 140 150;
-  --line: 39 39 42;
-  --accent: 96 165 250;
-  --ok: 52 211 153;
+  --bg: 10 10 12;
+  --card: 18 18 22;
+  --surface: 30 31 36;
+  --fg: 240 241 244;
+  --muted: 165 168 178;
+  --subtle: 130 133 145;
+  --line: 40 41 47;
+  --accent: 110 168 255;
+  --ok: 74 210 130;
   color-scheme: dark;
 }
 
-html { scroll-behavior: smooth; }
-::selection { background: rgb(var(--accent) / 0.25); }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply font-sans; font-feature-settings: "ss01", "cv11"; }
+  ::selection { background: rgb(var(--accent) / .22); }
+  a:focus-visible, button:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Faint dot grid behind the hero, fading out towards the bottom */
-.dot-grid {
-  background-image: radial-gradient(rgb(var(--fg) / 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+@layer components {
+  .wrap { width: min(100% - 40px, 1080px); margin-inline: auto; }
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  .card:hover { border-color: rgb(var(--accent) / .35); box-shadow: 0 10px 30px -12px rgb(var(--fg) / .12); transform: translateY(-2px); }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90; }
+  .btn-secondary { @apply inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-sm font-medium text-fg transition hover:border-accent/40 hover:text-accent; }
+  .btn-icon { @apply grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-muted transition hover:border-accent/40 hover:text-accent; }
+  .glance-label { @apply mb-0.5 font-mono text-[11px] uppercase tracking-wider text-subtle; }
+  .tick { position: relative; padding-left: 22px; }
+  .tick::before {
+    content: ""; position: absolute; left: 2px; top: .45em; width: 11px; height: 6px;
+    border-left: 1.5px solid rgb(var(--accent)); border-bottom: 1.5px solid rgb(var(--accent)); transform: rotate(-45deg);
+  }
 }
 
-/* Hide the native disclosure triangle; a chevron icon is used instead */
-summary { list-style: none; }
-summary::-webkit-details-marker { display: none; }
+.skip-link { position: fixed; top: -80px; left: 16px; z-index: 50; padding: 10px 14px; background: rgb(var(--bg)); border: 1px solid rgb(var(--fg)); border-radius: 8px; }
+.skip-link:focus { top: 8px; }
 
-/* Scroll progress bar: hidden unless the browser supports scroll-driven animations */
-.scroll-progress { transform: scaleX(0); transform-origin: 0 50%; }
+/* Soft colour glow behind the intro, and a dot grid that fades out */
+.hero-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(600px 300px at 15% 0%, rgb(var(--accent) / .14), transparent 70%),
+    radial-gradient(500px 260px at 90% 20%, rgb(var(--ok) / .08), transparent 70%);
+}
+.hero-glow::after {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgb(var(--fg) / .07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 75%);
+}
+.contact-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(500px 260px at 100% 0%, rgb(var(--accent) / .45), transparent 70%);
+  opacity: .6;
+}
 
-/* Theme switch: App.jsx animates a growing circle, so turn off the default crossfade */
-::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-
-/* All motion below is skipped for visitors who ask their system for reduced motion.
-   Reveal/entrance use the `translate` property, not `transform`, so they don't fight hover effects. */
+/* Entrance for the intro, scroll-in for sections. Gated by .js (set in index.html). */
 @media (prefers-reduced-motion: no-preference) {
-  /* Scroll reveal. Only active when JavaScript runs (.js on <html>), so crawlers and
-     no-JS visitors always see the content. --stagger delays items in a row. */
-  .js .reveal {
-    opacity: 0;
-    translate: 0 14px;
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--stagger, 0) * 80ms);
-  }
-  .js .reveal.is-visible {
-    opacity: 1;
-    translate: 0 0;
-  }
+  .enter { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .enter:nth-child(2) { animation-delay: .06s; }
+  .enter:nth-child(3) { animation-delay: .12s; }
+  .enter:nth-child(4) { animation-delay: .18s; }
+  .enter:nth-child(n+5) { animation-delay: .24s; }
+  aside.enter { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; translate: 0 10px; } }
 
-  /* Entrance of the pinned identity column on load; --i sets the order. Pure CSS, so it
-     completes even if JavaScript fails. */
-  .js .enter {
-    animation: enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i, 0) * 80ms + 60ms);
-  }
-  @keyframes enter {
-    from { opacity: 0; translate: 0 16px; }
-    to { opacity: 1; translate: 0 0; }
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress {
-      animation: progress linear both;
-      animation-timeline: scroll(root);
-    }
-    @keyframes progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-  }
+  .js .reveal { opacity: 0; translate: 0 18px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1); }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
 }

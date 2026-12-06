@@ -5,7 +5,7 @@ import { Activity, Fingerprint, Radar, ScrollText, Lock, KeyRound, Bot, LifeBuoy
 // ==========================================
 export const DEFAULT_DATA = {
   name: "Junaid Ahmed",
-  tagline: "Cloud Security & Identity Architect",
+  tagline: "Security Architect",
   links: {
     linkedin: "https://linkedin.com/in/iamjahmed",
     github: "https://github.com/jahmed-cloud",
@@ -36,26 +36,32 @@ export const PROFILE = {
 // ==========================================
 // 3. CONTENT
 // ==========================================
-// What the site is called (instead of "portfolio"). Shown in the nav, page title and footer.
+// What the site is called (instead of "portfolio"). Shown in the page title and footer.
 export const SITE_NAME = "Trust Boundary";
-export const AVAILABILITY = "Available for new opportunities"; // set to "" to hide the badge
-export const HEADLINE = "I secure identities and cloud estates for global enterprises, and build open-source tools that make Entra ID, Azure and Microsoft 365 safer to run.";
-export const CURRENT_ROLE = { title: "Technology Manager - Cloud Security & Identity", company: "Ernst & Young (EY)", location: "Bengaluru, India" };
-export const FOCUS = "Entra ID · Zero Trust · PAW · Azure governance";
+export const AVAILABILITY = ""; // e.g. "Available for new opportunities"; "" hides it
+export const HEADLINE = "I help organizations adopt the cloud securely, govern it at scale and keep costs under control. I turn business priorities and risk into practical architecture, clear guardrails and controls teams can operate, across enterprise architecture, cloud security, identity, FinOps and AI governance.";
+export const CURRENT_ROLE = { title: "Security Architect", team: "Cloud Center of Excellence", company: "Bühler Group", location: "Bengaluru, India" };
+export const FOCUS = "Cloud adoption · Security & identity · FinOps · AI governance";
 export const TOP_CERTS = ["SC-100", "AZ-305", "CISM", "MCT"];
 
 export const MY_STATS = [
   { value: "10+", label: "Years in cloud & identity" },
   { value: "100K+", label: "Users under Zero Trust designs" },
   { value: "50+", label: "Enterprises across identity designs" },
-  { value: "3", label: "Public flagship projects" }
+  { value: "3", label: "Clouds: Azure, AWS & GCP" }
+];
+
+export const ARCHITECTURE_APPROACH = [
+  { title: "Understand the context", description: "Establish the business outcome, existing systems, dependencies and constraints before proposing a solution." },
+  { title: "Make decisions explicit", description: "Compare options, document trade-offs and define the controls, ownership and exceptions the design requires." },
+  { title: "Plan for delivery and operation", description: "Break the target design into achievable changes, with clear responsibilities, review points and evidence that the controls work." }
 ];
 
 export const SKILL_GROUPS = [
-  { title: "Identity & Zero Trust", icon: Shield, skills: ["Entra ID & Identity Governance", "PIM / JIT & Conditional Access", "Passwordless (FIDO2 · WHfB)", "Privileged Access Workstations", "Zero Trust architecture"] },
-  { title: "Cloud Governance", icon: Cloud, skills: ["Azure Landing Zones & Management Groups", "Azure Policy as Code", "CAF / WAF reviews", "FinOps & cost governance", "Defender XDR & Sentinel"] },
-  { title: "Automation & IaC", icon: Workflow, skills: ["Terraform", "PowerShell & Python", "Azure Automation & Logic Apps", "GitHub Actions & Azure DevOps", "Docker"] },
-  { title: "Modern Workplace", icon: Monitor, skills: ["Azure Virtual Desktop", "Windows 365", "Intune", "FSLogix", "Azure Arc & Update Manager"] }
+  { title: "Identity & Access", icon: Shield, skills: ["Identity lifecycle & governance", "Least privilege, RBAC & access reviews", "Privileged access & just-in-time elevation", "Passwordless authentication", "Zero Trust architecture"] },
+  { title: "Cloud Security & Governance", icon: Cloud, skills: ["Secure landing-zone architecture", "Network segmentation & firewall design", "Configuration baselines & policy enforcement", "Cloud posture & drift assessment", "FinOps & ownership"] },
+  { title: "Automation & Delivery", icon: Workflow, skills: ["Terraform & policy as code", "PowerShell & Python", "CI/CD & change review", "Docker & self-hosted services", "Approval-driven remediation"] },
+  { title: "Security Operations", icon: Monitor, skills: ["Security monitoring & observability", "KQL & log analytics", "Endpoint hardening & compliance", "Update & patch management", "Incident investigation support"] }
 ];
 
 export const MY_CERTIFICATIONS = [
@@ -70,8 +76,21 @@ export const MY_AWARD = "Instructor Recognition Award - 100+ students trained (S
 
 export const MY_EXPERIENCE = [
   {
-    role: "Technology Manager - Cloud Security & Identity", company: "Ernst & Young (EY)", period: "May 2025 – Present", location: "Bengaluru",
-    description: "Leading a cloud security team delivering enterprise identity programmes aligned to C-suite risk and compliance objectives.",
+    role: "Security Architect", team: "Cloud Center of Excellence (CCoE)", company: "Bühler Group", period: "Jul 2026 – Present", location: "Bengaluru",
+    description: "Part of the Bühler Group Cloud Center of Excellence, the team that sets the cloud standards, guardrails and shared platforms the whole group builds on. I help secure the group's cloud, with Azure as the main platform and AWS and GCP alongside it.",
+    highlights: [
+      "Azure landing zone design: management group hierarchy, subscription structure, network topology, identity, logging and security baselines",
+      "Azure Policy as Code framework: guardrails defined in code, reviewed through pull requests and rolled out consistently across subscriptions",
+      "Securing the global Microsoft Entra ID tenant: Conditional Access, privileged access and identity governance",
+      "Multi-cloud security across Azure, AWS and GCP, with consistent guardrails, identity and access",
+      "Cloud security standards, reference architectures and reusable patterns for application teams",
+      "Security posture management, compliance reporting and remediation with platform and workload teams",
+      "Wider CCoE governance: onboarding teams to the cloud, tagging and ownership standards, and cost governance (FinOps)"
+    ]
+  },
+  {
+    role: "Enterprise Architect", previousRole: "Technology Manager - Cloud Security & Identity", period: "May 2025 – Jul 2026", company: "Ernst & Young (EY)", location: "Bengaluru",
+    description: "Cloud security and identity work at EY covered enterprise access programmes, privileged access automation and infrastructure governance.",
     highlights: ["Zero Trust & passwordless (FIDO2 + WHfB) programme for 10,000+ users - identity helpdesk tickets down 50%", "Automated PIM/JIT lifecycle removing standing access for 200+ admin accounts", "Terraform-enforced RBAC model aligned to ICFR - audit findings down 30%, full SoD compliance"]
   },
   {
@@ -113,7 +132,7 @@ export const TONES = {
 // Flagship platforms - large cards
 export const FEATURED_PROJECTS = [
   {
-    title: "EntraGuard", tagline: "Identity Security Posture Management", status: "Open source", tone: "emerald", icon: Fingerprint,
+    title: "EntraGuard", value: "Makes identity risk reviewable through findings tied to affected objects, evidence and remediation guidance.", tagline: "Identity Security Posture Management", status: "Open source", tone: "emerald", icon: Fingerprint,
     summary: "Continuously assesses a Microsoft Entra ID tenant. Every finding comes with the risk in plain English, step-by-step remediation, affected objects and evidence.",
     // Pull count is the API image on Docker Hub (964 on 23 Oct 2026); each install pulls both images, so they aren't added together
     metrics: ["115 checks", "12 security domains", "NIST · CIS · ISO mapped", "950+ pulls · Oct 2026"],
@@ -122,23 +141,23 @@ export const FEATURED_PROJECTS = [
     github: "https://github.com/jahmed-cloud/entra-guard", demo: "https://hub.docker.com/r/jahmed22/entra-guard-api"
   },
   {
-    title: "Azure Resource Guardian", tagline: "Discover. Govern. Optimize.", status: "Open source · v0.2", tone: "violet", icon: Radar,
-    summary: "A single pane of glass for an Azure estate: idle and orphaned resources, savings, Azure Policy effectiveness, Entra ID hygiene and Terraform drift - with approval-based remediation.",
+    title: "Azure Resource Guardian", value: "Connects configuration, governance and cost findings with an approval process for remediation.", tagline: "Cloud governance and resource assessment", status: "Open source · v0.2", tone: "violet", icon: Radar,
+    summary: "Scans Azure environments for idle resources, policy gaps, identity hygiene issues and Terraform drift. Remediation requires approval.",
     metrics: ["76 scanners", "Savings per resource", "SARIF / JUnit CI gates"],
     highlights: ["20+ orphan and idle resource checks across compute, network, storage and databases", "Monthly and annual savings projections from Azure Cost Management", "\"What governs this resource?\" Azure Policy analysis", "CAF + Zero Trust governance scoring"],
     tech: ["Python 3.12", "FastAPI", "React", "Celery", "PostgreSQL", "Resource Graph"],
     github: "https://github.com/jahmed-cloud/ARG", demo: ""
   },
   {
-    title: "AZPaC", tagline: "Azure Policy as Code", status: "Open source", tone: "amber", icon: ScrollText,
-    summary: "Azure Policy managed in Terraform and reviewed through pull requests. Write a rule once, group it, choose where it applies - and every exemption has an owner and an expiry date.",
+    title: "AZPaC", value: "Makes policy changes traceable and repeatable, with explicit ownership and expiry for exceptions.", tagline: "Azure Policy as Code", status: "Open source", tone: "amber", icon: ScrollText,
+    summary: "Manages Azure Policy definitions, initiatives and assignments in Terraform, with changes reviewed through pull requests. Exemptions have an owner and an expiry date.",
     metrics: ["Audit → enforce in one word", "Nightly drift checks", "Least-privilege pipelines"],
     highlights: ["Automatic effect downgrade in audit mode (Deny → Audit, DINE → AINE)", "Built-in and custom definitions side by side", "Azure DevOps pipelines for definitions, drift and remediation", "Separate service principals per pipeline"],
     tech: ["Terraform", "Azure Policy", "Azure DevOps"],
     github: "https://github.com/jahmed-cloud/AZPaC", demo: ""
   },
   {
-    title: "TenantWarden", tagline: "Microsoft 365 security monitoring", status: "In development", tone: "blue", icon: Activity,
+    title: "TenantWarden", value: "Designed to bring scattered security signals into a shared investigation workflow.", tagline: "Microsoft 365 security monitoring", status: "In development", tone: "blue", icon: Activity,
     summary: "Self-hosted, multi-tenant security monitoring for Microsoft 365. Pulls signals from Microsoft Graph, Entra ID Protection, Intune, Defender XDR and Purview, plus endpoint agents, into one real-time dashboard.",
     metrics: ["Graph collection every 15 min", "60s alert rules", "Windows · Linux · macOS agents"],
     highlights: ["Risky users, sign-ins, Secure Score, Conditional Access and Defender incidents per tenant", "Alert engine with acknowledge/resolve workflow and z-score anomaly detection", "Go endpoint agent over mTLS: event logs, services, BitLocker, pending updates", "Alerts to Teams, Slack, Email, Webhook and PagerDuty"],
@@ -146,7 +165,7 @@ export const FEATURED_PROJECTS = [
     github: "https://github.com/jahmed-cloud/TenantWarden", demo: ""
   },
   {
-    title: "Entra MFA & TAP Portal", tagline: "Approval-driven MFA reset & Temporary Access Pass", status: "In development", tone: "cyan", icon: KeyRound,
+    title: "Entra MFA & TAP Portal", value: "Places sensitive helpdesk actions behind explicit approval, protected server permissions and an audit record.", tagline: "Approval-driven MFA reset & Temporary Access Pass", status: "In development", tone: "cyan", icon: KeyRound,
     summary: "Resets MFA methods and issues Temporary Access Passes through an approval workflow. Privileged Graph scopes never reach the browser, and every action is audited.",
     metrics: ["Single / dual approval", "On-Behalf-Of to Graph", "Append-only audit"],
     highlights: ["MSAL sign-in with PKCE and group-derived permissions", "Manager-first approval with security-admin fallback and escalation", "Teams, Slack, webhook and SMTP notifications", "Horizontally scalable worker with Postgres leader election"],
@@ -154,7 +173,7 @@ export const FEATURED_PROJECTS = [
     github: "", demo: ""
   },
   {
-    title: "Privileged Access Workstations", tagline: "PAW architecture & delivery", status: "Architect", tone: "red", icon: Lock,
+    title: "Privileged Access Workstations", value: "Separates privileged administration from everyday device use and makes workstation baselines repeatable.", tagline: "PAW architecture & delivery", status: "Architect", tone: "red", icon: Lock,
     summary: "I architect Privileged Access Workstation programmes and have helped many organisations design and build them, physical and Azure Virtual Desktop, so admin roles can only be used from hardened, locked-down devices.",
     metrics: ["PAW architecture & design", "Physical & AVD-based PAWs", "Baselines delivered as code"],
     highlights: ["Device isolation, Conditional Access, compliance, AppLocker & WDAC, Autopilot and scope tags", "Scenario designs for AVD, physical, cloud-only, pilot and compromise recovery", "Eligible-only PIM roles and break-glass alerting", "Rollouts delivered as version-controlled code, with dry runs and drift detection"],
@@ -164,7 +183,7 @@ export const FEATURED_PROJECTS = [
 ];
 
 // One-line positioning shown at the top of the page
-export const POSITIONING = "I make sure the right people, and only the right people, can reach your cloud.";
+export const POSITIONING = "I design security controls people can operate.";
 
 // What I'm building right now (shown in the hero grid)
 export const NOW_BUILDING = { title: "TenantWarden", note: "Self-hosted security monitoring for Microsoft 365" };
@@ -173,7 +192,7 @@ export const NOW_BUILDING = { title: "TenantWarden", note: "Self-hosted security
 export const PROJECT_PROBLEMS = {
   "EntraGuard": "Entra ID tenants drift: stale guests, weak Conditional Access, standing admin roles. Finding them by hand takes days.",
   "Azure Resource Guardian": "Azure estates collect idle resources, unowned costs and Azure Policy blind spots that nobody is looking at.",
-  "AZPaC": "Azure Policy managed in the portal has no review, no history, and exemptions that quietly last for years.",
+  "AZPaC": "Portal-based policy changes can be difficult to review and reproduce consistently; exemptions need clear ownership and expiry.",
   "TenantWarden": "Microsoft 365 security signals are spread across half a dozen admin portals, so incidents are spotted late.",
   "Entra MFA & TAP Portal": "Helpdesk MFA resets are a favourite target for social engineering, and are often done with too much access.",
   "Privileged Access Workstations": "Admins doing privileged work from the same laptop they use for email and browsing."
@@ -182,7 +201,7 @@ export const PROJECT_PROBLEMS = {
 // How I work - each principle points to where it shows up in my work
 export const PRINCIPLES = [
   { title: "Least privilege, by default", text: "Standing admin access is a liability. Roles are eligible, not active; elevation is just-in-time; privileged work happens on hardened devices.", seenIn: ["PIM / JIT at EY", "PAW programmes"] },
-  { title: "Policy is code, and code gets reviewed", text: "Conditional Access, RBAC and Azure Policy change through pull requests, with history, review and rollback.", seenIn: ["AZPaC", "Terraform RBAC"] },
+  { title: "Policy is code, and code gets reviewed", text: "Access controls, role assignments and infrastructure policies change through reviewed code, with history and rollback.", seenIn: ["AZPaC", "Terraform RBAC"] },
   { title: "Audit before you enforce", text: "Measure first. The list of things that fail is the list of work to do before switching enforcement on.", seenIn: ["AZPaC", "EntraGuard"] },
   { title: "Exceptions expire", text: "Every exemption has an owner and an end date, so a temporary exception can't quietly become permanent.", seenIn: ["AZPaC", "EntraGuard"] }
 ];

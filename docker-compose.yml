@@ -9,7 +9,7 @@ services:
     environment:
       # Users can fill these out to override the GitHub Pages defaults!
       - USER_NAME=Junaid Ahmed
-      - USER_TAGLINE=Cloud Security & Identity Architect
+      - USER_TAGLINE=Security Architect
       - LINKEDIN_URL=https://linkedin.com/in/yourprofile
       - GITHUB_URL=https://github.com/yourusername
       - EMAIL_ADDRESS=mailto:junaid@example.com

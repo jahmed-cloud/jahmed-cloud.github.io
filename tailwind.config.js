@@ -14,6 +14,7 @@ export default {
       colors: {
         bg: token('bg'),
         surface: token('surface'),
+        card: token('card'),
         fg: token('fg'),
         muted: token('muted'),
         subtle: token('subtle'),

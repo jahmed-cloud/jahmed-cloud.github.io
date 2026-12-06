@@ -36,7 +36,7 @@ function buildLlmsFull(d) {
   add(`# ${PROFILE.name} - ${PROFILE.tagline}`, '')
   add(`> ${HEADLINE}`, '')
   add(`${SITE_NAME} is the personal site of ${PROFILE.name} at https://jahmed.cloud/. This file contains the full site content in plain text.`, '')
-  add(`- Current role: ${CURRENT_ROLE.title}, ${CURRENT_ROLE.company}`)
+  add(`- Current role: ${CURRENT_ROLE.title}${CURRENT_ROLE.team ? `, ${CURRENT_ROLE.team}` : ''}, ${CURRENT_ROLE.company}`)
   add(`- Location: ${CURRENT_ROLE.location}`)
   if (email) add(`- Email: ${email}`)
   for (const [name, url] of [['LinkedIn', PROFILE.links.linkedin], ['GitHub', PROFILE.links.github], ['Blog', PROFILE.links.blog]]) {
@@ -71,7 +71,10 @@ function buildLlmsFull(d) {
 
   add('## Experience', '')
   for (const job of MY_EXPERIENCE) {
-    add(`### ${job.role} - ${job.company}`, '', `${job.period} · ${job.location}`, '', job.description)
+    add(`### ${job.role} - ${job.company}`, '', `${job.period} · ${job.location}`, '')
+    if (job.team) add(`Team: ${job.team}`, '')
+    if (job.previousRole) add(`Previously: ${job.previousRole}`, '')
+    if (job.description) add(job.description)
     for (const h of job.highlights) add(`- ${h}`)
     add('')
   }
