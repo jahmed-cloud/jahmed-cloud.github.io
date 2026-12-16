@@ -2,97 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colours are RGB triples so Tailwind can use them with opacity (see tailwind.config.js).
-   Light: warm paper with deep green. Dark: graphite with mint. */
+/* Navy and Azure blue, matching the LinkedIn banner.
+   Colours are RGB triples so Tailwind can use them with opacity (see tailwind.config.js). */
 :root {
-  --bg: 246 245 241;
+  --bg: 247 249 252;
   --card: 255 255 255;
-  --surface: 236 235 229;
-  --fg: 21 23 22;
-  --muted: 74 80 77;
-  --subtle: 104 110 106;
-  --line: 218 216 208;
-  --accent: 4 120 87;
-  --ok: 4 120 87;
+  --surface: 236 241 248;
+  --fg: 13 27 48;
+  --muted: 66 82 106;
+  --subtle: 96 112 136;
+  --line: 219 226 236;
+  --accent: 0 103 192;
+  --ok: 0 103 192;
   color-scheme: light;
 }
 .dark {
-  --bg: 10 12 13;
-  --card: 17 20 21;
-  --surface: 24 28 29;
-  --fg: 236 239 235;
-  --muted: 163 171 167;
-  --subtle: 125 133 129;
-  --line: 36 41 42;
-  --accent: 94 230 175;
-  --ok: 94 230 175;
+  --bg: 15 31 54;
+  --card: 19 38 66;
+  --surface: 24 45 77;
+  --fg: 240 245 252;
+  --muted: 176 192 214;
+  --subtle: 138 158 186;
+  --line: 36 58 92;
+  --accent: 124 196 255;
+  --ok: 124 196 255;
   color-scheme: dark;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  html { scroll-behavior: smooth; }
   body { @apply font-sans; }
   ::selection { background: rgb(var(--accent) / .25); }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
-  summary::-webkit-details-marker { display: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @layer components {
-  .wrap { width: min(100% - 40px, 1200px); margin-inline: auto; }
-  .kicker { @apply font-mono text-[11px] uppercase tracking-[0.12em] text-subtle; }
-  .serif-em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: rgb(var(--accent)); padding-right: .04em; }
-  .chip { @apply rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] text-muted; }
-  .dash { position: relative; padding-left: 22px; }
-  .dash::before { content: ""; position: absolute; left: 0; top: .8em; width: 12px; border-top: 1.5px dashed rgb(var(--accent) / .7); }
-  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg transition hover:opacity-90; }
-  .btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-fg transition hover:border-accent/60 hover:text-accent; }
-  .nav-link { @apply items-center gap-1.5 text-muted transition hover:text-fg; position: relative; }
-  .nav-link.is-active { color: rgb(var(--fg)); }
-  .nav-link.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -22px; height: 1.5px; background: rgb(var(--accent)); }
+  .wrap { width: min(100% - 40px, 720px); margin-inline: auto; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition hover:opacity-90; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium text-fg transition hover:border-accent hover:text-accent; }
 }
 
 .skip-link { position: fixed; top: -80px; left: 16px; z-index: 50; padding: 10px 14px; background: rgb(var(--bg)); border: 1px solid rgb(var(--fg)); border-radius: 8px; }
 .skip-link:focus { top: 8px; }
-
-/* Hero background: nested dashed "trust boundaries" plus a soft glow */
-.hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.hero-bg::before {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(700px 420px at 85% 20%, rgb(var(--accent) / .10), transparent 70%);
-}
-.boundaries { position: absolute; right: -140px; top: -60px; width: 760px; height: 760px; opacity: .9; }
-.boundaries rect { fill: none; stroke: rgb(var(--accent) / .22); stroke-width: 1; stroke-dasharray: 6 7; }
-.boundaries rect:nth-child(even) { stroke: rgb(var(--fg) / .08); }
-@media (max-width: 768px) { .boundaries { right: -300px; top: -120px; opacity: .6; } }
-.contact-bg { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 300px at 100% 0%, rgb(var(--accent) / .14), transparent 70%); }
-
-/* Expandable rows: rotate the plus into an x when open */
-.work-row[open] .plus { transform: rotate(45deg); color: rgb(var(--accent)); }
-
-/* Toolkit ticker */
-.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
-.marquee-track { display: flex; width: max-content; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .marquee-track { animation: marquee 60s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
-
-  .boundaries rect { animation: drift 24s linear infinite; }
-  .boundaries rect:nth-child(even) { animation-direction: reverse; }
-  @keyframes drift { to { stroke-dashoffset: -260; } }
-
-  .enter { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
-  h1.enter { animation-delay: .08s; }
-  .enter + div .enter:first-child { animation-delay: .2s; }
-  dl.enter { animation-delay: .3s; }
-  @keyframes rise { from { opacity: 0; translate: 0 14px; } }
-
-  .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .8s ease, translate .8s cubic-bezier(.2, .7, .2, 1); }
-  .js .reveal.in { opacity: 1; translate: 0 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track ul:last-child { display: none; }
-  .marquee-track { flex-wrap: wrap; width: auto; }
-}

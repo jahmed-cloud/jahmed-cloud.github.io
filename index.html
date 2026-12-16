@@ -5,8 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0c0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1f36" media="(prefers-color-scheme: dark)" />
     <script>
       // Apply the saved or system theme before first paint.
       (function () {
@@ -15,9 +15,6 @@
         // Dark by default; a visitor's own choice from the toggle is remembered.
         var dark = saved ? saved === 'dark' : true;
         root.classList.toggle('dark', dark);
-        // Scroll-in animations only when JavaScript runs; if the app hasn't started in 3s, show everything.
-        root.classList.add('js');
-        setTimeout(function () { if (!window.__appReady) root.classList.remove('js'); }, 3000);
       })();
     </script>
     <title>Junaid Ahmed - Security Architect | Trust Boundary</title>
@@ -32,7 +29,7 @@
     <meta property="og:image" content="https://jahmed.cloud/og-security-architect.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Junaid Ahmed - Security Architect. Cloud adoption, security and identity, FinOps and AI governance." />
+    <meta property="og:image:alt" content="Junaid Ahmed - Azure Security Architect. Cloud security, identity, landing zones and policy as code." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Junaid Ahmed - Security Architect" />
     <meta name="twitter:description" content="Junaid Ahmed, Security Architect at Bühler Group, helps organizations adopt Azure securely, govern it at scale and keep costs under control, across enterprise architecture, cloud security, identity, FinOps and AI governance." />
@@ -145,7 +142,7 @@
     <link rel="sitemap" type="application/xml" href="https://jahmed.cloud/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="./config.js"></script>
   </head>
   <body class="bg-bg text-fg antialiased">

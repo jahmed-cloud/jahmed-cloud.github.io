@@ -17,13 +17,7 @@ const placeholder = '<div id="root"></div>'
 if (!template.includes(placeholder)) {
   throw new Error(`prerender: ${placeholder} not found in dist/index.html`)
 }
-// Questions and answers as FAQPage structured data, generated from the same content as the page
-const faqLd = data.FAQ ? `<script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'FAQPage', '@id': 'https://jahmed.cloud/#faq',
-  mainEntity: data.FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
-}).split('<').join(String.fromCharCode(92) + 'u003c')}</script>
-  </head>` : '</head>'
-writeFileSync(indexPath, template.replace(placeholder, `<div id="root">${appHtml}</div>`).replace('</head>', faqLd))
+writeFileSync(indexPath, template.replace(placeholder, `<div id="root">${appHtml}</div>`))
 
 const llmsFull = buildLlmsFull(data)
 writeFileSync(resolve(root, 'dist/llms-full.txt'), llmsFull)
@@ -88,7 +82,7 @@ function buildLlmsFull(d) {
   for (const job of MY_EXPERIENCE) {
     add(`### ${job.role} - ${job.company}`, '', `${job.period} · ${job.location}`, '')
     if (job.team) add(`Team: ${job.team}`, '')
-    if (job.previousRole) add(`Previously: ${job.previousRole}`, '')
+    if (job.previousRole) add(`Promoted from: ${job.previousRole}`, '')
     if (job.description) add(job.description)
     for (const h of job.highlights) add(`- ${h}`)
     add('')

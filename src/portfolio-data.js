@@ -39,7 +39,7 @@ export const PROFILE = {
 // What the site is called (instead of "portfolio"). Shown in the page title and footer.
 export const SITE_NAME = "Trust Boundary";
 export const AVAILABILITY = ""; // e.g. "Available for new opportunities"; "" hides it
-export const HEADLINE = "I help organizations adopt the cloud securely, govern it at scale and keep costs under control. I turn business priorities and risk into practical architecture, clear guardrails and controls teams can operate, across enterprise architecture, cloud security, identity, FinOps and AI governance.";
+export const HEADLINE = "I'm a cloud security architect. I help large organizations move to Azure securely, control who has access, and keep cloud costs in check.";
 export const CURRENT_ROLE = { title: "Security Architect", team: "Cloud Center of Excellence", company: "Bühler Group", location: "Bengaluru, India" };
 export const FOCUS = "Cloud adoption · Security & identity · FinOps · AI governance";
 export const TOP_CERTS = ["SC-100", "AZ-305", "CISM", "MCT"];
@@ -77,7 +77,7 @@ export const MY_AWARD = "Instructor Recognition Award - 100+ students trained (S
 export const MY_EXPERIENCE = [
   {
     role: "Security Architect", team: "Cloud Center of Excellence (CCoE)", company: "Bühler Group", period: "Jul 2026 – Present", location: "Bengaluru",
-    description: "Part of the Bühler Group Cloud Center of Excellence, the team that sets the cloud standards, guardrails and shared platforms the whole group builds on. I help secure the group's Azure platform and its global Entra ID tenant.",
+    description: "Part of the Bühler Group Cloud Center of Excellence, the team that sets the cloud standards, guardrails and shared platforms the whole group builds on. I'm responsible for security architecture on the group's global Azure platform and Entra ID tenant.",
     highlights: [
       "Azure landing zone design: management group hierarchy, subscription structure, network topology, identity, logging and security baselines",
       "Azure Policy as Code framework: guardrails defined in code, reviewed through pull requests and rolled out consistently across subscriptions",
@@ -89,8 +89,8 @@ export const MY_EXPERIENCE = [
   },
   {
     role: "Enterprise Architect", previousRole: "Technology Manager - Cloud Security & Identity", period: "May 2025 – Jul 2026", company: "Ernst & Young (EY)", location: "Bengaluru",
-    description: "Cloud security and identity work at EY covered enterprise access programmes, privileged access automation and infrastructure governance.",
-    highlights: ["Zero Trust & passwordless (FIDO2 + WHfB) programme for 10,000+ users - identity helpdesk tickets down 50%", "Automated PIM/JIT lifecycle removing standing access for 200+ admin accounts", "Terraform-enforced RBAC model aligned to ICFR - audit findings down 30%, full SoD compliance"]
+    description: "Promoted to Enterprise Architect. Led cloud security and identity work across enterprise access programmes, privileged access automation and infrastructure governance.",
+    highlights: ["Led a Zero Trust & passwordless (FIDO2 + WHfB) programme for 10,000+ users, cutting identity helpdesk tickets by 50%", "Automated PIM/JIT lifecycle removing standing access for 200+ admin accounts", "Terraform-enforced RBAC model aligned to ICFR - audit findings down 30%, full SoD compliance"]
   },
   {
     role: "Senior Consultant - Identity & Security", company: "Concentrix (Microsoft Partner)", period: "Aug 2023 – May 2025", location: "Pune",
@@ -254,7 +254,7 @@ export const SELECTED_WORK = [
   },
   {
     title: "Zero Trust & privileged access", summary: "Passwordless sign-in and just-in-time admin at EY", period: "2025 – 2026",
-    role: "Enterprise Architect, previously Technology Manager", at: "Ernst & Young (EY)",
+    role: "Enterprise Architect, promoted from Technology Manager", at: "Ernst & Young (EY)",
     stack: ["Entra ID", "Conditional Access", "FIDO2", "Windows Hello", "PIM", "Terraform"],
     points: job("Ernst & Young (EY)").highlights
   },
@@ -301,3 +301,16 @@ export const FAQ = [
   { q: "Does Junaid design Privileged Access Workstations?", a: "Yes. Junaid architects Privileged Access Workstation programmes and has helped many organisations design and build them, physical and Azure Virtual Desktop, so admin roles can only be used from hardened devices." },
   { q: "How can I contact Junaid?", a: "Email iam@jahmed.cloud or connect on LinkedIn at linkedin.com/in/iamjahmed." }
 ];
+
+// ==========================================
+// 5. SIMPLE PAGE: same words as the LinkedIn About section
+// ==========================================
+export const PAGE_TITLE = "Azure Security Architect · Cloud Security Architect";
+export const WHAT_I_BRING = [
+  { label: "Secure foundations", text: "Azure landing zones and guardrails that scale across many teams" },
+  { label: "Identity and access", text: "designed and led passwordless and Conditional Access rollouts for 100,000+ users across 50+ enterprises" },
+  { label: "Privileged access", text: "no standing admin rights, using PIM and secure admin workstations (PAW)" },
+  { label: "Cloud cost", text: "led 20+ Azure reviews that cut costs by 15-20% by finding and removing waste" },
+  { label: "Safe AI adoption", text: "governed AI rollouts with clear ownership, controlled data access and human oversight" }
+];
+export const ABOUT_CLOSE = "I work with security, engineering and business leaders to turn risk into simple controls their teams can run.";

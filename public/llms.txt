@@ -34,7 +34,7 @@ Connects organizational policy with technical controls and accountable decisions
 ## Experience
 
 - Bühler Group - Security Architect, Cloud Center of Excellence (CCoE) (Jul 2026 – present): Azure landing zone design, Azure Policy as Code framework design, securing the global Microsoft Entra ID tenant, cloud security standards and reference architectures, posture management and CCoE governance
-- Ernst & Young (EY) - Enterprise Architect; previously Technology Manager, Cloud Security & Identity (May 2025 – Jul 2026)
+- Ernst & Young (EY) - Enterprise Architect, promoted from Technology Manager, Cloud Security & Identity (May 2025 – Jul 2026)
 - Concentrix (Microsoft Partner) - Senior Consultant, Identity & Security (Aug 2023 – May 2025)
 - Allyis (Microsoft Partner) - Lead Consultant, Cloud & Identity (Jun 2021 – Aug 2023)
 - Convergys (Microsoft Partner) - Senior Azure Engineer (Jan 2017 – Jun 2021)
