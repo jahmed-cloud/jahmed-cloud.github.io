@@ -95,7 +95,7 @@ export const MY_EXPERIENCE = [
   {
     role: "Senior Consultant - Identity & Security", company: "Concentrix (Microsoft Partner)", period: "Aug 2023 – May 2025", location: "Pune",
     description: "Global Delivery Hub architect for multi-region enterprise identity and cloud designs.",
-    highlights: ["Passwordless & Conditional Access strategies for 100,000+ users across 50+ enterprises", "Migrated 40,000+ machines off on-prem SCCM to cloud-first update management", "15–20% cloud cost savings across 20+ WAF/CAF reviews"]
+    highlights: ["Designed and led passwordless & Conditional Access rollouts for 100,000+ users across 50+ enterprises", "Migrated 40,000+ machines off on-prem SCCM to cloud-first update management", "Led 20+ WAF/CAF reviews that cut cloud costs by 15–20%"]
   },
   {
     role: "Lead Consultant - Cloud & Identity", company: "Allyis (Microsoft Partner)", period: "Jun 2021 – Aug 2023", location: "Hyderabad",
