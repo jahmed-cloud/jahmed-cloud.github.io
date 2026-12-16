@@ -45,6 +45,7 @@ Connects organizational policy with technical controls and accountable decisions
 - [EntraGuard](https://github.com/jahmed-cloud/entra-guard): Identity Security Posture Management for Microsoft Entra ID - 115 checks across 12 domains, mapped to NIST CSF, CIS Azure v2 and ISO 27001
 - [Azure Resource Guardian (ARG)](https://github.com/jahmed-cloud/ARG): self-hosted Azure governance platform - 76 scanners for orphaned resources, cost savings, Azure Policy effectiveness, Entra ID hygiene and Terraform drift
 - [AZPaC - Azure Policy as Code](https://github.com/jahmed-cloud/AZPaC): Terraform framework for Azure Policy definitions, initiatives, assignments and time-bound exemptions through pull requests
+- [TrustBench](https://github.com/jahmed-cloud/TrustBench): Docker-based SSO training lab for Microsoft Entra ID and an offline Keycloak - OIDC, OAuth 2.0, SAML, Kerberos and SCIM, with 26 guided labs
 - [TenantWarden](https://github.com/jahmed-cloud/TenantWarden): self-hosted, multi-tenant Microsoft 365 security monitoring platform (in development)
 - Entra MFA & TAP Portal: approval-driven MFA reset and Temporary Access Pass portal for Entra ID (in development)
 - Privileged Access Workstations: architect of PAW programmes; has helped many organisations design and build physical and Azure Virtual Desktop PAWs, with baselines delivered as code

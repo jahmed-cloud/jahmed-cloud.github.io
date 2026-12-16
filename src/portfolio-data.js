@@ -1,4 +1,4 @@
-import { Activity, Fingerprint, Radar, ScrollText, Lock, KeyRound, Bot, LifeBuoy, Eraser, ShieldCheck, Printer, Bike, Server, Shield, Cloud, Workflow, Monitor } from 'lucide-react';
+import { FlaskConical, Activity, Fingerprint, Radar, ScrollText, Lock, KeyRound, Bot, LifeBuoy, Eraser, ShieldCheck, Printer, Bike, Server, Shield, Cloud, Workflow, Monitor } from 'lucide-react';
 
 // ==========================================
 // 1. YOUR PERSONAL DATA (GitHub Pages Fallback)
@@ -156,6 +156,14 @@ export const FEATURED_PROJECTS = [
     github: "https://github.com/jahmed-cloud/AZPaC", demo: ""
   },
   {
+    title: "TrustBench", value: "Gives engineers a safe place to learn single sign-on by configuring, breaking and fixing real flows.", tagline: "SSO training lab for Entra ID", status: "Open source", tone: "sky", icon: FlaskConical,
+    summary: "A Docker-based workbench for practising single sign-on with Microsoft Entra ID and an offline Keycloak. Configure each protocol, run every flow and see what goes over the wire.",
+    metrics: ["26 guided labs", "OIDC · OAuth 2.0 · SAML · Kerberos · SCIM", "amd64 / arm64 images"],
+    highlights: ["Token and SAML assertion inspectors with validation checklists", "Sign-in debugger for AADSTS errors, tokens and SAML messages", "One-click Entra ID app setup and break-it drills in a test tenant", "Live protocol trace with redacted export, and one-click reset"],
+    tech: ["TypeScript", "Docker", "Keycloak", "Microsoft Entra ID", "Caddy"],
+    github: "https://github.com/jahmed-cloud/TrustBench", demo: ""
+  },
+  {
     title: "TenantWarden", value: "Designed to bring scattered security signals into a shared investigation workflow.", tagline: "Microsoft 365 security monitoring", status: "In development", tone: "blue", icon: Activity,
     summary: "Self-hosted, multi-tenant security monitoring for Microsoft 365. Pulls signals from Microsoft Graph, Entra ID Protection, Intune, Defender XDR and Purview, plus endpoint agents, into one real-time dashboard.",
     metrics: ["Graph collection every 15 min", "60s alert rules", "Windows · Linux · macOS agents"],
@@ -192,6 +200,7 @@ export const PROJECT_PROBLEMS = {
   "EntraGuard": "Entra ID tenants drift: stale guests, weak Conditional Access, standing admin roles. Finding them by hand takes days.",
   "Azure Resource Guardian": "Azure estates collect idle resources, unowned costs and Azure Policy blind spots that nobody is looking at.",
   "AZPaC": "Portal-based policy changes can be difficult to review and reproduce consistently; exemptions need clear ownership and expiry.",
+  "TrustBench": "Single sign-on is hard to learn safely: breaking a real tenant is risky, and protocol errors are hard to read.",
   "TenantWarden": "Microsoft 365 security signals are spread across half a dozen admin portals, so incidents are spotted late.",
   "Entra MFA & TAP Portal": "Helpdesk MFA resets are a favourite target for social engineering, and are often done with too much access.",
   "Privileged Access Workstations": "Admins doing privileged work from the same laptop they use for email and browsing."
@@ -288,7 +297,7 @@ export const FAQ = [
   { q: "Who is Junaid Ahmed?", a: "Junaid Ahmed is a Security Architect in the Cloud Center of Excellence at Bühler Group, based in Bengaluru, India. Junaid has 10+ years in cloud and identity security, with earlier roles at EY, Concentrix, Allyis and Convergys, and holds SC-100, AZ-305, CISM and Microsoft Certified Trainer (MCT)." },
   { q: "What does a Cloud Center of Excellence do?", a: "A Cloud Center of Excellence (CCoE) is the team that sets how a company uses the cloud: standards, guardrails, shared platforms such as landing zones, identity and access, cost governance, and support for teams moving workloads to the cloud. In the Bühler Group CCoE, Junaid covers security architecture for Azure and the global Entra ID tenant." },
   { q: "Which platforms and tools does Junaid work with?", a: "Microsoft Azure and Entra ID. Day to day that means Azure Policy, landing zones, Conditional Access, PIM, Intune, Terraform, PowerShell, Python, KQL and Azure DevOps." },
-  { q: "What has Junaid built?", a: "Open-source tools for identity and cloud governance: EntraGuard (Entra ID posture management with 115 checks), Azure Resource Guardian (76 scanners for waste, policy gaps and drift) and AZPaC (Azure Policy as Code in Terraform). TenantWarden and an Entra MFA & TAP portal are in development." },
+  { q: "What has Junaid built?", a: "Open-source tools for identity and cloud governance: EntraGuard (Entra ID posture management with 115 checks), Azure Resource Guardian (76 scanners for waste, policy gaps and drift) AZPaC (Azure Policy as Code in Terraform) and TrustBench (a Docker-based SSO training lab for Entra ID). TenantWarden and an Entra MFA & TAP portal are in development." },
   { q: "Does Junaid design Privileged Access Workstations?", a: "Yes. Junaid architects Privileged Access Workstation programmes and has helped many organisations design and build them, physical and Azure Virtual Desktop, so admin roles can only be used from hardened devices." },
   { q: "How can I contact Junaid?", a: "Email iam@jahmed.cloud or connect on LinkedIn at linkedin.com/in/iamjahmed." }
 ];
