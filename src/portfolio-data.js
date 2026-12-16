@@ -48,7 +48,7 @@ export const MY_STATS = [
   { value: "10+", label: "Years in cloud & identity" },
   { value: "100K+", label: "Users under Zero Trust designs" },
   { value: "50+", label: "Enterprises across identity designs" },
-  { value: "3", label: "Clouds: Azure, AWS & GCP" }
+  { value: "6", label: "Certifications, including SC-100, AZ-305 and CISM" }
 ];
 
 export const ARCHITECTURE_APPROACH = [
@@ -77,12 +77,11 @@ export const MY_AWARD = "Instructor Recognition Award - 100+ students trained (S
 export const MY_EXPERIENCE = [
   {
     role: "Security Architect", team: "Cloud Center of Excellence (CCoE)", company: "Bühler Group", period: "Jul 2026 – Present", location: "Bengaluru",
-    description: "Part of the Bühler Group Cloud Center of Excellence, the team that sets the cloud standards, guardrails and shared platforms the whole group builds on. I help secure the group's cloud, with Azure as the main platform and AWS and GCP alongside it.",
+    description: "Part of the Bühler Group Cloud Center of Excellence, the team that sets the cloud standards, guardrails and shared platforms the whole group builds on. I help secure the group's Azure platform and its global Entra ID tenant.",
     highlights: [
       "Azure landing zone design: management group hierarchy, subscription structure, network topology, identity, logging and security baselines",
       "Azure Policy as Code framework: guardrails defined in code, reviewed through pull requests and rolled out consistently across subscriptions",
       "Securing the global Microsoft Entra ID tenant: Conditional Access, privileged access and identity governance",
-      "Multi-cloud security across Azure, AWS and GCP, with consistent guardrails, identity and access",
       "Cloud security standards, reference architectures and reusable patterns for application teams",
       "Security posture management, compliance reporting and remediation with platform and workload teams",
       "Wider CCoE governance: onboarding teams to the cloud, tagging and ownership standards, and cost governance (FinOps)"
@@ -225,7 +224,7 @@ export const MORE_PROJECTS = [
 // The big hero sentence. Words in { em } are set in italic serif.
 export const HERO_STATEMENT = ["I help organizations adopt the cloud ", { em: "securely" }, ", govern it at ", { em: "scale" }, " and keep costs under ", { em: "control" }, "."];
 
-export const HERO_INTRO = "Security architect with 10+ years in cloud and identity. At Bühler Group I'm part of the Cloud Center of Excellence, designing Azure landing zones and the Azure Policy as Code framework, securing the global Entra ID tenant and working across AWS and GCP. I turn business priorities and risk into practical architecture, clear guardrails and controls teams can operate.";
+export const HERO_INTRO = "Security architect with 10+ years in cloud and identity. At Bühler Group I'm part of the Cloud Center of Excellence, designing Azure landing zones and the Azure Policy as Code framework and securing the global Entra ID tenant. I turn business priorities and risk into practical architecture, clear guardrails and controls teams can operate.";
 
 export const NOW_LINES = [
   { label: "Now", text: "Security Architect, Cloud Center of Excellence · Bühler Group" },
@@ -239,9 +238,9 @@ const paw = FEATURED_PROJECTS.find(p => p.title === "Privileged Access Workstati
 // Expandable rows in "Selected work", newest first
 export const SELECTED_WORK = [
   {
-    title: "Three clouds, one rulebook", summary: "Landing zones, policy as code and the global tenant at Bühler Group", period: "2026 – now",
+    title: "Paved roads, not roadblocks", summary: "Landing zones, policy as code and the global tenant at Bühler Group", period: "2026 – now",
     role: "Security Architect", at: "Bühler Group · Cloud Center of Excellence",
-    stack: ["Azure", "AWS", "GCP", "Azure Policy", "Terraform", "Entra ID"],
+    stack: ["Azure", "Azure Policy", "Terraform", "Entra ID", "Landing zones"],
     points: job("Bühler Group").highlights
   },
   {
@@ -278,7 +277,7 @@ export const SELECTED_WORK = [
 
 export const TOOLKIT = [
   { label: "Identity", items: ["Entra ID", "Conditional Access", "PIM / JIT", "FIDO2 & Windows Hello", "Identity governance"] },
-  { label: "Cloud", items: ["Azure", "AWS", "GCP", "Landing zones", "Azure Virtual Desktop"] },
+  { label: "Azure", items: ["Landing zones", "Azure Firewall", "Hub-spoke networking", "Azure Virtual Desktop"] },
   { label: "Governance", items: ["Azure Policy", "Policy as code", "CAF / WAF", "FinOps", "AI governance"] },
   { label: "Automation", items: ["Terraform", "PowerShell", "Python", "Azure DevOps", "Docker"] },
   { label: "Operations", items: ["KQL", "Azure Monitor", "Azure Workbooks", "Microsoft Graph", "Intune"] }
@@ -287,8 +286,8 @@ export const TOOLKIT = [
 // Questions and answers. Also published as FAQPage structured data and in llms-full.txt.
 export const FAQ = [
   { q: "Who is Junaid Ahmed?", a: "Junaid Ahmed is a Security Architect in the Cloud Center of Excellence at Bühler Group, based in Bengaluru, India. Junaid has 10+ years in cloud and identity security, with earlier roles at EY, Concentrix, Allyis and Convergys, and holds SC-100, AZ-305, CISM and Microsoft Certified Trainer (MCT)." },
-  { q: "What does a Cloud Center of Excellence do?", a: "A Cloud Center of Excellence (CCoE) is the team that sets how a company uses the cloud: standards, guardrails, shared platforms such as landing zones, identity and access, cost governance, and support for teams moving workloads to the cloud. In the Bühler Group CCoE, Junaid covers security architecture across Azure, AWS and GCP." },
-  { q: "Which clouds and tools does Junaid work with?", a: "Mainly Microsoft Azure and Entra ID, plus AWS and GCP. Day to day that means Azure Policy, landing zones, Conditional Access, PIM, Intune, Terraform, PowerShell, Python, KQL and Azure DevOps." },
+  { q: "What does a Cloud Center of Excellence do?", a: "A Cloud Center of Excellence (CCoE) is the team that sets how a company uses the cloud: standards, guardrails, shared platforms such as landing zones, identity and access, cost governance, and support for teams moving workloads to the cloud. In the Bühler Group CCoE, Junaid covers security architecture for Azure and the global Entra ID tenant." },
+  { q: "Which platforms and tools does Junaid work with?", a: "Microsoft Azure and Entra ID. Day to day that means Azure Policy, landing zones, Conditional Access, PIM, Intune, Terraform, PowerShell, Python, KQL and Azure DevOps." },
   { q: "What has Junaid built?", a: "Open-source tools for identity and cloud governance: EntraGuard (Entra ID posture management with 115 checks), Azure Resource Guardian (76 scanners for waste, policy gaps and drift) and AZPaC (Azure Policy as Code in Terraform). TenantWarden and an Entra MFA & TAP portal are in development." },
   { q: "Does Junaid design Privileged Access Workstations?", a: "Yes. Junaid architects Privileged Access Workstation programmes and has helped many organisations design and build them, physical and Azure Virtual Desktop, so admin roles can only be used from hardened devices." },
   { q: "How can I contact Junaid?", a: "Email iam@jahmed.cloud or connect on LinkedIn at linkedin.com/in/iamjahmed." }
