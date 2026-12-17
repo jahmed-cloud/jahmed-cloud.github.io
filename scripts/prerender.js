@@ -35,7 +35,6 @@ function buildLlmsFull(d) {
 
   add(`# ${PROFILE.name} - ${PROFILE.tagline}`, '')
   add(`> ${HEADLINE}`, '')
-  if (d.MY_PATH) add(d.MY_PATH, '')
   add(`${SITE_NAME} is the personal site of ${PROFILE.name} at https://jahmed.cloud/. This file contains the full site content in plain text.`, '')
   add(`- Current role: ${CURRENT_ROLE.title}${CURRENT_ROLE.team ? `, ${CURRENT_ROLE.team}` : ''}, ${CURRENT_ROLE.company}`)
   add(`- Location: ${CURRENT_ROLE.location}`)

@@ -1,6 +1,6 @@
 import { Sun, Moon, Mail, Linkedin, Github, ArrowUpRight } from 'lucide-react';
 import {
-  PROFILE, PAGE_TITLE, HEADLINE, MY_PATH, WHAT_I_BRING, ABOUT_CLOSE, FEATURED_PROJECTS, MY_EXPERIENCE, MY_CERTIFICATIONS
+  PROFILE, PAGE_TITLE, HEADLINE, WHAT_I_BRING, ABOUT_CLOSE, FEATURED_PROJECTS, MY_EXPERIENCE, MY_CERTIFICATIONS
 } from './portfolio-data';
 
 const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -49,7 +49,6 @@ export default function App() {
         <h1 id="name" className="text-4xl font-semibold tracking-tight sm:text-5xl">{PROFILE.name}</h1>
         <p className="mt-2 text-lg font-medium text-accent">{PAGE_TITLE}</p>
         <p className="mt-6 text-lg leading-relaxed">{HEADLINE}</p>
-        <p className="mt-4 leading-relaxed text-muted">{MY_PATH}</p>
 
         <h2 className="mt-8 font-semibold">What I bring</h2>
         <ul className="mt-3 grid gap-2.5 text-muted">

@@ -40,7 +40,6 @@ export const PROFILE = {
 export const SITE_NAME = "Trust Boundary";
 export const AVAILABILITY = ""; // e.g. "Available for new opportunities"; "" hides it
 export const HEADLINE = "I'm an Azure cloud security and identity architect. I help large organizations move to Azure securely, control who has access, and keep cloud costs in check.";
-export const MY_PATH = "My path: support engineer, Azure engineer, team lead, architect, security manager. Each step taught me something I still use every day.";
 export const CURRENT_ROLE = { title: "Security Architect", team: "Cloud Center of Excellence", company: "Bühler Group", location: "Bengaluru, India" };
 export const FOCUS = "Cloud adoption · Security & identity · FinOps · AI governance";
 export const TOP_CERTS = ["SC-100", "AZ-305", "CISM", "MCT"];
