@@ -5,7 +5,7 @@ import { FlaskConical, Activity, Fingerprint, Radar, ScrollText, Lock, KeyRound,
 // ==========================================
 export const DEFAULT_DATA = {
   name: "Junaid Ahmed",
-  tagline: "Security Architect",
+  tagline: "Azure Cloud Security & Identity Architect",
   links: {
     linkedin: "https://linkedin.com/in/iamjahmed",
     github: "https://github.com/jahmed-cloud",
@@ -39,7 +39,8 @@ export const PROFILE = {
 // What the site is called (instead of "portfolio"). Shown in the page title and footer.
 export const SITE_NAME = "Trust Boundary";
 export const AVAILABILITY = ""; // e.g. "Available for new opportunities"; "" hides it
-export const HEADLINE = "I'm a cloud security architect. I help large organizations move to Azure securely, control who has access, and keep cloud costs in check.";
+export const HEADLINE = "I'm an Azure cloud security and identity architect. I help large organizations move to Azure securely, control who has access, and keep cloud costs in check.";
+export const MY_PATH = "My path: support engineer, Azure engineer, team lead, architect, security manager. Each step taught me something I still use every day.";
 export const CURRENT_ROLE = { title: "Security Architect", team: "Cloud Center of Excellence", company: "Bühler Group", location: "Bengaluru, India" };
 export const FOCUS = "Cloud adoption · Security & identity · FinOps · AI governance";
 export const TOP_CERTS = ["SC-100", "AZ-305", "CISM", "MCT"];
@@ -305,7 +306,7 @@ export const FAQ = [
 // ==========================================
 // 5. SIMPLE PAGE: same words as the LinkedIn About section
 // ==========================================
-export const PAGE_TITLE = "Azure Security Architect · Cloud Security Architect";
+export const PAGE_TITLE = "Azure Cloud Security Architect · Identity Architect";
 export const WHAT_I_BRING = [
   { label: "Secure foundations", text: "Azure landing zones and guardrails that scale across many teams" },
   { label: "Identity and access", text: "designed and led passwordless and Conditional Access rollouts for 100,000+ users across 50+ enterprises" },
