@@ -307,10 +307,11 @@ export const FAQ = [
 // ==========================================
 export const PAGE_TITLE = "Azure Cloud Security Architect · Identity Architect";
 export const WHAT_I_BRING = [
-  { label: "Secure foundations", text: "Azure landing zones and guardrails that scale across many teams" },
-  { label: "Identity and access", text: "designed and led passwordless and Conditional Access rollouts for 100,000+ users across 50+ enterprises" },
-  { label: "Privileged access", text: "no standing admin rights, using PIM and secure admin workstations (PAW)" },
-  { label: "Cloud cost", text: "led 20+ Azure reviews that cut costs by 15-20% by finding and removing waste" },
-  { label: "Safe AI adoption", text: "governed AI rollouts with clear ownership, controlled data access and human oversight" }
+  { label: "Landing zones", text: "secure Azure foundations that scale across many teams" },
+  { label: "Policy as code", text: "Azure guardrails reviewed and deployed like software" },
+  { label: "Identity", text: "designed and led passwordless and Conditional Access for 100,000+ users across 50+ enterprises" },
+  { label: "Privileged access", text: "no standing admin rights, with PIM, just-in-time access and PAWs" },
+  { label: "Cloud cost", text: "15-20% savings from 20+ Azure reviews I led" },
+  { label: "AI governance", text: "AI rollouts with clear ownership, controlled data access and human oversight" }
 ];
 export const ABOUT_CLOSE = "I work with security, engineering and business leaders to turn risk into simple controls their teams can run.";
